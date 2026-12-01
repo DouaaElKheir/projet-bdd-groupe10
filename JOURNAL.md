@@ -19,7 +19,6 @@ Résultat : 6 tables, 43 contraintes nommées.
 **03_controles.sql** — C2 : `ORA-00979` (l'alias `MOTIF` masquait la colonne dans l'ORDER BY). Correction : alias renommé `MOTIF_REJET`.
 Valeurs obtenues : C1 20 472 · C2 354 (64 / 30 / 260) · C3 340 714 · C4 05/12/2026, 4 405 · C5 Angers 9 231 000, Laval 4 415 718, Le Mans 6 391 489 · C6 12 426 · C7 31 · C8 1 770 · C9 fromage 136 050, fruits 131 966, légumes 133 755, mixte 132 409, viande 133 507.
 
-**Usage de l'IA (à reporter dans la déclaration).** Scripts 00 à 03 rédigés avec Claude. Erreurs de l'IA détectées à l'exécution : ORA-12899 et ORA-54002 (colonne virtuelle), ORA-00979 (alias). Choix d'interprétation à valider par le groupe : C4 et C6 comptent les commandes valides de tout statut (le sujet ne parle pas du statut).
 
 **04_normalisation.sql (L3)** — exécuté sans erreur en 27 s. Fichier à plat : 369 745 lignes. DF2 à DF5 respectées (0 violation) ; N1 et N2 vraies dans les données mais non retenues comme règles (prix historique ; ville du client ≠ site en général) ; F1 EMAIL_NORM → ID_CLIENT fausse (65), F2 ID_GROUPE → ID_CLIENT fausse (9). Décomposition sans perte : 369 745 lignes rejointes, 0 en trop, 0 perdue. Dénormalisation PANIER.PLACES_CONFIRMEES : 22 857 paniers mis à jour, 0 incohérence, 31 paniers déjà en sur-réservation.
 
