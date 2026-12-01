@@ -38,4 +38,4 @@ Valeurs de contrôle attendues : C1 20 472 · C2 354 (260 / 30 / 64) · C3 340 7
 - `resultats/` : sorties des scripts lors de nos exécutions
 - `JOURNAL.md` : journal de bord daté (décisions, erreurs avec leur message exact, résolutions)
 
-Mots de passe de TP, pour un usage local uniquement. Usage de l'IA générative déclaré dans le rapport.
+Mots de passe de TP, pour un usage local uniquement.
