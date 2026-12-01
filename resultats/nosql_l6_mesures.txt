@@ -1,0 +1,113 @@
+
+=== 1. Volume chargé
+{
+  commandes: 369745,
+  commandes_hash: 369745
+}
+
+=== 2. Répartition mesurée des opérations par site (données)
+[
+  {
+    _id: 'Angers',
+    nb: 169685
+  },
+  {
+    _id: 'Laval',
+    nb: 81766
+  },
+  {
+    _id: 'Le Mans',
+    nb: 118294
+  }
+]
+
+=== 3. Documents par shard
+{
+  cle_site_zones: {
+    'shard3-rs': 118294,
+    'shard1-rs': 169685,
+    'shard2-rs': 81766
+  },
+  cle_client_hashee: {
+    'shard2-rs': 119943,
+    'shard1-rs': 123905,
+    'shard3-rs': 125897
+  }
+}
+
+=== 4. Requête « tableau de bord du site de Laval » (id_site = 3)
+{
+  cle_site_zones: {
+    etape: 'SINGLE_SHARD',
+    shards_interroges: 1,
+    docs_examines: 81766,
+    docs_renvoyes: 81766,
+    ms: 466
+  },
+  cle_client_hashee: {
+    etape: 'SHARD_MERGE',
+    shards_interroges: 3,
+    docs_examines: 81766,
+    docs_renvoyes: 81766,
+    ms: 155
+  }
+}
+
+=== 5. Requête « historique du client 4376 »
+{
+  cle_site_zones: {
+    etape: 'SHARD_MERGE',
+    shards_interroges: 3,
+    docs_examines: 37,
+    docs_renvoyes: 37,
+    ms: 5
+  },
+  cle_site_zones_avec_site: {
+    etape: 'SINGLE_SHARD',
+    shards_interroges: 1,
+    docs_examines: 34,
+    docs_renvoyes: 34,
+    ms: 42
+  },
+  cle_client_hashee: {
+    etape: 'SINGLE_SHARD',
+    shards_interroges: 1,
+    docs_examines: 37,
+    docs_renvoyes: 37,
+    ms: 2
+  }
+}
+
+=== 6. Le pic du 05/12/2026 : où tombent les écritures ?
+{
+  total_du_jour: 4405,
+  par_site_donc_par_shard: [
+    {
+      _id: 'Angers',
+      nb: 1972
+    },
+    {
+      _id: 'Laval',
+      nb: 992
+    },
+    {
+      _id: 'Le Mans',
+      nb: 1441
+    }
+  ]
+}
+Avec une clé { date_commande: 1 } (croissante), ces 4 405 écritures tomberaient toutes dans le dernier chunk, donc sur un seul shard.
+
+=== 7. Part des commandes passées sur le site du client
+[
+  {
+    _id: true,
+    nb: 346449
+  },
+  {
+    _id: false,
+    nb: 23296
+  }
+]
+
+=== 8. Statut du sharding

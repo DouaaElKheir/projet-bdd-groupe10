@@ -1,0 +1,25 @@
+{
+  collectionsharded: 'coop.commandes',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796053575, i: 21 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1796053575, i: 21 })
+}
+{
+  collectionsharded: 'coop.commandes_hash',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796053575, i: 71 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1796053575, i: 70 })
+}
+Zones : [{"min":{"id_site":2,"id_client":{}},"max":{"id_site":3,"id_client":{}},"tag":"ANGERS"},{"min":{"id_site":3,"id_client":{}},"max":{"id_site":4,"id_client":{}},"tag":"LAVAL"},{"min":{"id_site":4,"id_client":{}},"max":{"id_site":5,"id_client":{}},"tag":"LE_MANS"}]

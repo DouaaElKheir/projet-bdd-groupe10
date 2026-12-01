@@ -1,0 +1,64 @@
+
+Procédure PL/SQL terminée.
+
+
+Table UTILISATEUR_SITE créé(e).
+
+
+1 ligne inséré.
+
+
+1 ligne inséré.
+
+
+1 ligne inséré.
+
+
+1 ligne inséré.
+
+Validation terminée.
+
+View V_STATS_COMMANDES créé(e).
+
+
+Role ROLE_ANALYSTE créé(e).
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Role ROLE_AGENT_SITE créé(e).
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Elément Package PKG_SECURITE compilé
+
+
+Elément Package Body PKG_SECURITE compilé
+

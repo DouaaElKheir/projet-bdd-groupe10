@@ -1,0 +1,176 @@
+
+Procédure PL/SQL terminée.
+
+
+Table FERME créé(e).
+
+
+Table CLIENT créé(e).
+
+
+Index IX_CLIENT_EMAIL_NORM créé(e).
+
+
+Index IX_CLIENT_FERME créé(e).
+
+
+Table CATEGORIE créé(e).
+
+
+Table PANIER créé(e).
+
+
+Index IX_PANIER_FERME créé(e).
+
+
+Index IX_PANIER_CATEG créé(e).
+
+
+Table GROUPE_COMMANDE créé(e).
+
+
+Table COMMANDE créé(e).
+
+
+Index IX_CMD_CLIENT créé(e).
+
+
+Index IX_CMD_PANIER créé(e).
+
+
+Index IX_CMD_GROUPE créé(e).
+
+
+TABLE_NAME                                                                                                                       CONSTRAINT_NAME                                                                                                                  C
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------- -
+CATEGORIE                                                                                                                        PK_CATEGORIE                                                                                                                     P
+CLIENT                                                                                                                           CK_CLIENT_TEL                                                                                                                    C
+CLIENT                                                                                                                           NN_CLIENT_DATE                                                                                                                   C
+CLIENT                                                                                                                           NN_CLIENT_FERME                                                                                                                  C
+CLIENT                                                                                                                           NN_CLIENT_NOM                                                                                                                    C
+CLIENT                                                                                                                           NN_CLIENT_PRENOM                                                                                                                 C
+CLIENT                                                                                                                           PK_CLIENT                                                                                                                        P
+CLIENT                                                                                                                           FK_CLIENT_FERME                                                                                                                  R
+COMMANDE                                                                                                                         CK_CMD_MONTANT                                                                                                                   C
+COMMANDE                                                                                                                         CK_CMD_PLACES                                                                                                                    C
+COMMANDE                                                                                                                         CK_CMD_STATUT                                                                                                                    C
+COMMANDE                                                                                                                         NN_CMD_CLIENT                                                                                                                    C
+COMMANDE                                                                                                                         NN_CMD_DATE                                                                                                                      C
+COMMANDE                                                                                                                         NN_CMD_MONTANT                                                                                                                   C
+COMMANDE                                                                                                                         NN_CMD_PANIER                                                                                                                    C
+COMMANDE                                                                                                                         NN_CMD_PLACES                                                                                                                    C
+COMMANDE                                                                                                                         NN_CMD_STATUT                                                                                                                    C
+COMMANDE                                                                                                                         PK_COMMANDE                                                                                                                      P
+COMMANDE                                                                                                                         FK_CMD_CLIENT                                                                                                                    R
+COMMANDE                                                                                                                         FK_CMD_GROUPE                                                                                                                    R
+COMMANDE                                                                                                                         FK_CMD_PANIER                                                                                                                    R
+FERME                                                                                                                            CK_FERME_ROLE                                                                                                                    C
+FERME                                                                                                                            CK_FERME_SIEGE                                                                                                                   C
+FERME                                                                                                                            NN_FERME_NOM                                                                                                                     C
+FERME                                                                                                                            NN_FERME_ROLE                                                                                                                    C
+FERME                                                                                                                            NN_FERME_VILLE                                                                                                                   C
+FERME                                                                                                                            PK_FERME                                                                                                                         P
+FERME                                                                                                                            FK_FERME_SIEGE                                                                                                                   R
+GROUPE_COMMANDE                                                                                                                  PK_GROUPE                                                                                                                        P
+PANIER                                                                                                                           CK_PANIER_CAPA                                                                                                                   C
+PANIER                                                                                                                           CK_PANIER_DUREE                                                                                                                  C
+PANIER                                                                                                                           CK_PANIER_PRIX                                                                                                                   C
+PANIER                                                                                                                           NN_PANIER_CAPA                                                                                                                   C
+PANIER                                                                                                                           NN_PANIER_CATEG                                                                                                                  C
+PANIER                                                                                                                           NN_PANIER_DEBUT                                                                                                                  C
+PANIER                                                                                                                           NN_PANIER_DUREE                                                                                                                  C
+PANIER                                                                                                                           NN_PANIER_FERME                                                                                                                  C
+PANIER                                                                                                                           NN_PANIER_LIBELLE                                                                                                                C
+PANIER                                                                                                                           NN_PANIER_PRIX                                                                                                                   C
+PANIER                                                                                                                           PK_PANIER                                                                                                                        P
+PANIER                                                                                                                           FK_PANIER_CATEG                                                                                                                  R
+PANIER                                                                                                                           FK_PANIER_FERME                                                                                                                  R
+PANIER                                                                                                                           UQ_PANIER_LIBELLE                                                                                                                U
+
+43 lignes sélectionnées. 
+
+
+Procédure PL/SQL terminée.
+
+
+Table EXT_FERMES créé(e).
+
+
+Table EXT_CLIENTS créé(e).
+
+
+Table EXT_PANIERS créé(e).
+
+
+Table EXT_COMMANDES créé(e).
+
+
+Table REJET_COMMANDE créé(e).
+
+
+0 lignes supprimé.
+
+
+0 lignes supprimé.
+
+
+0 lignes supprimé.
+
+
+0 lignes supprimé.
+
+
+0 lignes supprimé.
+
+
+0 lignes supprimé.
+
+
+1 ligne inséré.
+
+
+3 lignes inséré.
+
+
+5 lignes inséré.
+
+
+20 537 lignes inséré.
+
+
+22 857 lignes inséré.
+
+
+View V_CMD_SOURCE créé(e).
+
+
+2 515 lignes inséré.
+
+
+354 lignes inséré.
+
+
+369 745 lignes inséré.
+
+Validation terminée.
+
+View V_GROUPE_MULTI_CLIENTS créé(e).
+
+
+Procédure PL/SQL terminée.
+
+
+OBJET                           NB
+----------------------- ----------
+EXT_COMMANDES (fichier)     370099
+FERME                            4
+CATEGORIE                        5
+CLIENT                       20537
+PANIER                       22857
+GROUPE_COMMANDE               2515
+COMMANDE                    369745
+REJET_COMMANDE                 354
+V_GROUPE_MULTI_CLIENTS           9
+
+9 lignes sélectionnées. 
+

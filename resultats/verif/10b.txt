@@ -1,0 +1,124 @@
+
+SITE_CLIENT                                        SITE_PANIER                                        NB_COMMANDES        PCT
+-------------------------------------------------- -------------------------------------------------- ------------ ----------
+Angers                                             Angers                                                   159857       43,2
+Angers                                             Laval                                                      3091 ,8        
+Angers                                             Le Mans                                                    4101        1,1
+Laval                                              Angers                                                     4751        1,3
+Laval                                              Laval                                                     75950       20,5
+Laval                                              Le Mans                                                    3551          1
+Le Mans                                            Angers                                                     5077        1,4
+Le Mans                                            Laval                                                      2725 ,7        
+Le Mans                                            Le Mans                                                  110642       29,9
+
+9 lignes sélectionnées. 
+
+Annulation terminée.
+
+Procédure PL/SQL terminée.
+
+
+Database link LNK_ANGERS créé(e).
+
+
+Database link LNK_LAVAL créé(e).
+
+
+Database link LNK_LEMANS créé(e).
+
+
+Erreur commençant à la ligne: 40 Fichier @ /Users/douaa/Downloads/bdd-kit/1-oracle-mysql/scripts/groupe10/10b_distribution.sql
+Dans la commande -
+SELECT 'LNK_ANGERS' AS LIEN, USERNAME AS COMPTE_DISTANT FROM USER_USERS@LNK_ANGERS
+UNION ALL SELECT 'LNK_LAVAL',  USERNAME FROM USER_USERS@LNK_LAVAL
+UNION ALL SELECT 'LNK_LEMANS', USERNAME FROM USER_USERS@LNK_LEMANS
+Erreur à la ligne de commande: 41 Colonne: 57 Fichier @ /Users/douaa/Downloads/bdd-kit/1-oracle-mysql/scripts/groupe10/10b_distribution.sql
+Rapport d'erreur -
+Erreur SQL : ORA-02020: trop de liens de base de données en cours d'utilisation
+
+https://docs.oracle.com/error-help/db/ora-02020/02020. 00000 -  "too many database links in use"
+*Cause:    The current session has exceeded the INIT.ORA open_links maximum.
+*Action:   Increase the open_links limit, or free up some open links by
+           committing or rolling back the transaction and canceling open
+           cursors that reference remote databases.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-02020/
+Site 2 chargé par LNK_ANGERS
+Site 3 chargé par LNK_LAVAL
+Site 4 chargé par LNK_LEMANS
+
+
+Procédure PL/SQL terminée.
+
+
+View V_CLIENT_GLOBAL créé(e).
+
+
+View V_PANIER_GLOBAL créé(e).
+
+
+View V_COMMANDE_GLOBALE créé(e).
+
+
+TABLE_   SITE                                                       NB
+-------- -------------------------------------------------- ----------
+CLIENT   Angers                                                   9307
+CLIENT   Laval                                                    4630
+CLIENT   Le Mans                                                  6600
+COMMANDE Angers                                                 169685
+COMMANDE Laval                                                   81766
+COMMANDE Le Mans                                                118294
+PANIER   Angers                                                  10558
+PANIER   Laval                                                    5000
+PANIER   Le Mans                                                  7299
+
+9 lignes sélectionnées. 
+
+
+MANQUANTES    EN_TROP
+---------- ----------
+         0          0
+
+
+SITE            CA
+------- ----------
+Angers     9231000
+Laval      4415718
+Le Mans    6391489
+
+
+   ID_SITE COMMANDES_DE_CLIENTS_LAVALLOIS
+---------- ------------------------------
+         2                           4751
+         3                          75950
+         4                           3551
+
+
+Procédure PL/SQL terminée.
+
+
+Table COMMANDE_EN_ATTENTE créé(e).
+
+
+Elément Package PKG_DISTRIBUTION compilé
+
+
+Elément Package Body PKG_DISTRIBUTION compilé
+
+Aucune erreur.
+
+SITE
+--------------------------------------------------
+ETAT                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Angers                                             
+DISPONIBLE (169685 commandes)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+
+Laval                                              
+DISPONIBLE (81766 commandes)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+
+Le Mans                                            
+DISPONIBLE (118294 commandes)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+
+

@@ -1,0 +1,410 @@
+
+1 ligne supprimé.
+
+
+1 ligne supprimé.
+
+Validation terminée.
+
+COMMANDES_TOTAL
+---------------
+         369745
+
+
+Procédure PL/SQL terminée.
+
+
+TABLE_NAME                                                                                                                         NUM_ROWS     BLOCKS
+-------------------------------------------------------------------------------------------------------------------------------- ---------- ----------
+CLIENT                                                                                                                                20537        244
+COMMANDE                                                                                                                             369745       2260
+PANIER                                                                                                                                22857        244
+
+
+STATUT             NB         CA
+---------- ---------- ----------
+CONFIRMEE        4043     241922
+ANNULEE           362      21173
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  bfnvv6q0dgtzx, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* G10_Q1_AVANT */        STATUT, 
+COUNT(*) AS NB, SUM(MONTANT) AS CA FROM   COMMANDE WHERE  DATE_COMMANDE 
+>= DATE '2026-12-05' AND DATE_COMMANDE < DATE '2026-12-06' GROUP  BY 
+STATUT
+ 
+Plan hash value: 86960543
+ 
+-----------------------------------------------------------------------------------------
+| Id  | Operation          | Name     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+-----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |          |      1 |        |      2 |00:00:00.66 |    2237 |
+|   1 |  HASH GROUP BY     |          |      1 |      2 |      2 |00:00:00.66 |    2237 |
+|*  2 |   TABLE ACCESS FULL| COMMANDE |      1 |    470 |   4405 |00:00:00.91 |    2237 |
+-----------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(("DATE_COMMANDE">=TO_DATE(' 2026-12-05 00:00:00', 'syyyy-mm-dd 
+              hh24:mi:ss') AND "DATE_COMMANDE"<TO_DATE(' 2026-12-06 00:00:00', 'syyyy-mm-dd 
+              hh24:mi:ss')))
+ 
+
+24 lignes sélectionnées. 
+
+
+Index IX_CMD_DATE_STATUT_MONTANT créé(e).
+
+
+STATUT             NB         CA
+---------- ---------- ----------
+CONFIRMEE        4043     241922
+ANNULEE           362      21173
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  dyjrhn36h8gm6, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* G10_Q1_APRES */        STATUT, 
+COUNT(*) AS NB, SUM(MONTANT) AS CA FROM   COMMANDE WHERE  DATE_COMMANDE 
+>= DATE '2026-12-05' AND DATE_COMMANDE < DATE '2026-12-06' GROUP  BY 
+STATUT
+ 
+Plan hash value: 986836653
+ 
+-------------------------------------------------------------------------------------------------------------------
+| Id  | Operation         | Name                       | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |
+-------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                            |      1 |        |      2 |00:00:00.04 |      22 |     21 |
+|   1 |  HASH GROUP BY    |                            |      1 |      2 |      2 |00:00:00.04 |      22 |     21 |
+|*  2 |   INDEX RANGE SCAN| IX_CMD_DATE_STATUT_MONTANT |      1 |    470 |   4405 |00:00:00.02 |      22 |     21 |
+-------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("DATE_COMMANDE">=TO_DATE(' 2026-12-05 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND 
+              "DATE_COMMANDE"<TO_DATE(' 2026-12-06 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+ 
+
+23 lignes sélectionnées. 
+
+
+MOIS     SITE                                               CATEGORIE            NB_COMMANDES         CA
+-------- -------------------------------------------------- -------------------- ------------ ----------
+01/10/26 Angers                                             fromage                      1151      70096
+01/10/26 Angers                                             fruits                       1208      69755
+01/10/26 Angers                                             légumes                      1135      63492
+01/10/26 Angers                                             mixte                        1189      71308
+01/10/26 Angers                                             viande                       1208      67278
+01/10/26 Laval                                              fromage                       624      35683
+01/10/26 Laval                                              fruits                        599      34916
+01/10/26 Laval                                              légumes                       768      45100
+01/10/26 Laval                                              mixte                         466      27869
+01/10/26 Laval                                              viande                        638      35235
+01/10/26 Le Mans                                            fromage                       870      50326
+01/10/26 Le Mans                                            fruits                        775      46616
+01/10/26 Le Mans                                            légumes                       837      50526
+01/10/26 Le Mans                                            mixte                         820      48625
+01/10/26 Le Mans                                            viande                        803      46533
+01/11/26 Angers                                             fromage                       711      44240
+01/11/26 Angers                                             fruits                        779      46267
+01/11/26 Angers                                             légumes                       815      46805
+01/11/26 Angers                                             mixte                         704      40948
+01/11/26 Angers                                             viande                        693      39995
+01/11/26 Laval                                              fromage                       356      19091
+01/11/26 Laval                                              fruits                        325      19244
+01/11/26 Laval                                              légumes                       448      26316
+01/11/26 Laval                                              mixte                         288      16812
+01/11/26 Laval                                              viande                        378      21575
+01/11/26 Le Mans                                            fromage                       583      34660
+01/11/26 Le Mans                                            fruits                        444      26295
+01/11/26 Le Mans                                            légumes                       583      35376
+01/11/26 Le Mans                                            mixte                         518      31339
+01/11/26 Le Mans                                            viande                        507      29553
+01/12/26 Angers                                             fromage                       499      30746
+01/12/26 Angers                                             fruits                        636      36079
+01/12/26 Angers                                             légumes                       625      36535
+01/12/26 Angers                                             mixte                         506      31891
+01/12/26 Angers                                             viande                        464      27026
+01/12/26 Laval                                              fromage                       264      16302
+01/12/26 Laval                                              fruits                        291      18102
+01/12/26 Laval                                              légumes                       333      19179
+01/12/26 Laval                                              mixte                         214      12178
+01/12/26 Laval                                              viande                        238      12665
+01/12/26 Le Mans                                            fromage                       401      24569
+01/12/26 Le Mans                                            fruits                        377      20375
+01/12/26 Le Mans                                            légumes                       479      29709
+01/12/26 Le Mans                                            mixte                         349      22319
+01/12/26 Le Mans                                            viande                        447      25985
+
+45 lignes sélectionnées. 
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  75sntfss2bwd3, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* G10_Q2_AVANT */        
+TRUNC(c.DATE_COMMANDE, 'MM') AS MOIS, f.VILLE AS SITE, p.CODE_CATEGORIE 
+AS CATEGORIE,        COUNT(*) AS NB_COMMANDES, SUM(c.MONTANT) AS CA 
+FROM   COMMANDE c JOIN   PANIER p ON p.ID_PANIER = c.ID_PANIER JOIN   
+FERME  f ON f.ID_FERME  = p.ID_FERME WHERE  c.STATUT = 'CONFIRMEE' AND  
+  c.DATE_COMMANDE >= DATE '2026-10-01' AND c.DATE_COMMANDE < DATE 
+'2027-01-01' GROUP  BY TRUNC(c.DATE_COMMANDE, 'MM'), f.VILLE, 
+p.CODE_CATEGORIE ORDER  BY MOIS, SITE, CATEGORIE
+ 
+Plan hash value: 1144588541
+ 
+-----------------------------------------------------------------------------------------------------------------------
+| Id  | Operation             | Name     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT      |          |      1 |        |     45 |00:00:00.25 |    2433 |       |       |          |
+|   1 |  SORT ORDER BY        |          |      1 |  21309 |     45 |00:00:00.25 |    2433 |  6144 |  6144 | 6144  (0)|
+|   2 |   HASH GROUP BY       |          |      1 |  21309 |     45 |00:00:00.25 |    2433 |   934K|   934K|          |
+|*  3 |    HASH JOIN          |          |      1 |  21309 |  27346 |00:00:00.20 |    2433 |  1856K|  1856K|  952K (0)|
+|   4 |     TABLE ACCESS FULL | FERME    |      1 |      4 |      4 |00:00:00.01 |       6 |       |       |          |
+|*  5 |     HASH JOIN         |          |      1 |  21309 |  27346 |00:00:00.19 |    2427 |  2843K|  1896K| 4702K (0)|
+|*  6 |      TABLE ACCESS FULL| COMMANDE |      1 |  21309 |  27346 |00:00:00.06 |    2237 |       |       |          |
+|   7 |      TABLE ACCESS FULL| PANIER   |      1 |  22857 |  22857 |00:00:00.01 |     190 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access("F"."ID_FERME"="P"."ID_FERME")
+   5 - access("P"."ID_PANIER"="C"."ID_PANIER")
+   6 - filter(("C"."DATE_COMMANDE">=TO_DATE(' 2026-10-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND 
+              "C"."STATUT"='CONFIRMEE' AND "C"."DATE_COMMANDE"<TO_DATE(' 2027-01-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss')))
+ 
+Note
+-----
+   - this is an adaptive plan
+ 
+
+38 lignes sélectionnées. 
+
+
+Materialized view MV_CA_MOIS_SITE créé(e).
+
+
+Procédure PL/SQL terminée.
+
+
+MOIS     SITE                                               CATEGORIE            NB_COMMANDES         CA
+-------- -------------------------------------------------- -------------------- ------------ ----------
+01/10/26 Angers                                             fromage                      1151      70096
+01/10/26 Angers                                             fruits                       1208      69755
+01/10/26 Angers                                             légumes                      1135      63492
+01/10/26 Angers                                             mixte                        1189      71308
+01/10/26 Angers                                             viande                       1208      67278
+01/10/26 Laval                                              fromage                       624      35683
+01/10/26 Laval                                              fruits                        599      34916
+01/10/26 Laval                                              légumes                       768      45100
+01/10/26 Laval                                              mixte                         466      27869
+01/10/26 Laval                                              viande                        638      35235
+01/10/26 Le Mans                                            fromage                       870      50326
+01/10/26 Le Mans                                            fruits                        775      46616
+01/10/26 Le Mans                                            légumes                       837      50526
+01/10/26 Le Mans                                            mixte                         820      48625
+01/10/26 Le Mans                                            viande                        803      46533
+01/11/26 Angers                                             fromage                       711      44240
+01/11/26 Angers                                             fruits                        779      46267
+01/11/26 Angers                                             légumes                       815      46805
+01/11/26 Angers                                             mixte                         704      40948
+01/11/26 Angers                                             viande                        693      39995
+01/11/26 Laval                                              fromage                       356      19091
+01/11/26 Laval                                              fruits                        325      19244
+01/11/26 Laval                                              légumes                       448      26316
+01/11/26 Laval                                              mixte                         288      16812
+01/11/26 Laval                                              viande                        378      21575
+01/11/26 Le Mans                                            fromage                       583      34660
+01/11/26 Le Mans                                            fruits                        444      26295
+01/11/26 Le Mans                                            légumes                       583      35376
+01/11/26 Le Mans                                            mixte                         518      31339
+01/11/26 Le Mans                                            viande                        507      29553
+01/12/26 Angers                                             fromage                       499      30746
+01/12/26 Angers                                             fruits                        636      36079
+01/12/26 Angers                                             légumes                       625      36535
+01/12/26 Angers                                             mixte                         506      31891
+01/12/26 Angers                                             viande                        464      27026
+01/12/26 Laval                                              fromage                       264      16302
+01/12/26 Laval                                              fruits                        291      18102
+01/12/26 Laval                                              légumes                       333      19179
+01/12/26 Laval                                              mixte                         214      12178
+01/12/26 Laval                                              viande                        238      12665
+01/12/26 Le Mans                                            fromage                       401      24569
+01/12/26 Le Mans                                            fruits                        377      20375
+01/12/26 Le Mans                                            légumes                       479      29709
+01/12/26 Le Mans                                            mixte                         349      22319
+01/12/26 Le Mans                                            viande                        447      25985
+
+45 lignes sélectionnées. 
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  8567tzm9kw4at, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* G10_Q2_APRES */        MOIS, 
+SITE, CATEGORIE, NB_COMMANDES, CA FROM   MV_CA_MOIS_SITE WHERE  MOIS >= 
+DATE '2026-10-01' AND MOIS < DATE '2027-01-01' ORDER  BY MOIS, SITE, 
+CATEGORIE
+ 
+Plan hash value: 3662746924
+ 
+------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation             | Name            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT      |                 |      1 |        |     45 |00:00:00.01 |       3 |       |       |          |
+|   1 |  SORT ORDER BY        |                 |      1 |     46 |     45 |00:00:00.01 |       3 |  6144 |  6144 | 6144  (0)|
+|*  2 |   MAT_VIEW ACCESS FULL| MV_CA_MOIS_SITE |      1 |     46 |     45 |00:00:00.01 |       3 |       |       |          |
+------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(("MOIS">=TO_DATE(' 2026-10-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND "MOIS"<TO_DATE(' 2027-01-01 
+              00:00:00', 'syyyy-mm-dd hh24:mi:ss')))
+ 
+
+23 lignes sélectionnées. 
+
+
+SITE                                                 CA_TOTAL
+-------------------------------------------------- ----------
+Angers                                                9231000
+Laval                                                 4415718
+Le Mans                                               6391489
+
+
+PANIERS_SURRESERVES
+-------------------
+                 31
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  ayx6dwm5nmxh1, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* G10_Q3_AVANT */        COUNT(*) 
+AS PANIERS_SURRESERVES FROM  (SELECT c.ID_PANIER, SUM(c.NB_PLACES) AS 
+PLACES        FROM   COMMANDE c        WHERE  c.STATUT = 'CONFIRMEE'    
+    GROUP  BY c.ID_PANIER) o JOIN   PANIER p ON p.ID_PANIER = 
+o.ID_PANIER WHERE  o.PLACES > p.CAPACITE
+ 
+Plan hash value: 1634886227
+ 
+-----------------------------------------------------------------------------------------------------------------------
+| Id  | Operation             | Name     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT      |          |      1 |        |      1 |00:00:00.19 |    2427 |       |       |          |
+|   1 |  SORT AGGREGATE       |          |      1 |      1 |      1 |00:00:00.19 |    2427 |       |       |          |
+|*  2 |   HASH JOIN           |          |      1 |      1 |     31 |00:00:00.19 |    2427 |  2659K|  2659K| 2286K (0)|
+|   3 |    VIEW               |          |      1 |      1 |  22857 |00:00:00.15 |    2237 |       |       |          |
+|*  4 |     HASH GROUP BY     |          |      1 |      1 |  22857 |00:00:00.15 |    2237 |  2441K|  1563K| 1941K (0)|
+|*  5 |      TABLE ACCESS FULL| COMMANDE |      1 |    184K|    340K|00:00:00.12 |    2237 |       |       |          |
+|   6 |    TABLE ACCESS FULL  | PANIER   |      1 |      1 |  22857 |00:00:00.01 |     190 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("P"."ID_PANIER"="O"."ID_PANIER")
+       filter("O"."PLACES">"P"."CAPACITE")
+   4 - filter(SUM("C"."NB_PLACES")>0)
+   5 - filter("C"."STATUT"='CONFIRMEE')
+ 
+Note
+-----
+   - this is an adaptive plan
+ 
+
+34 lignes sélectionnées. 
+
+
+Index IX_CMD_PANIER_STATUT_PLACES créé(e).
+
+
+PANIERS_SURRESERVES
+-------------------
+                 31
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  9x97ahbcf91ft, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* G10_Q3_APRES */        COUNT(*) 
+AS PANIERS_SURRESERVES FROM  (SELECT c.ID_PANIER, SUM(c.NB_PLACES) AS 
+PLACES        FROM   COMMANDE c        WHERE  c.STATUT = 'CONFIRMEE'    
+    GROUP  BY c.ID_PANIER) o JOIN   PANIER p ON p.ID_PANIER = 
+o.ID_PANIER WHERE  o.PLACES > p.CAPACITE
+ 
+Plan hash value: 2122147426
+ 
+------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                | Name                        | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT         |                             |      1 |        |      1 |00:00:00.84 |    1671 |   1472 |       |       |          |
+|   1 |  SORT AGGREGATE          |                             |      1 |      1 |      1 |00:00:00.84 |    1671 |   1472 |       |       |          |
+|*  2 |   HASH JOIN              |                             |      1 |      1 |     31 |00:00:00.89 |    1671 |   1472 |  2659K|  2659K| 2304K (0)|
+|   3 |    VIEW                  |                             |      1 |      1 |  22857 |00:00:00.80 |    1481 |   1472 |       |       |          |
+|*  4 |     HASH GROUP BY        |                             |      1 |      1 |  22857 |00:00:00.80 |    1481 |   1472 |  2441K|  1563K| 1947K (0)|
+|*  5 |      INDEX FAST FULL SCAN| IX_CMD_PANIER_STATUT_PLACES |      1 |    184K|    340K|00:00:00.07 |    1481 |   1472 |       |       |          |
+|   6 |    TABLE ACCESS FULL     | PANIER                      |      1 |      1 |  22857 |00:00:00.01 |     190 |      0 |       |       |          |
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("P"."ID_PANIER"="O"."ID_PANIER")
+       filter("O"."PLACES">"P"."CAPACITE")
+   4 - filter(SUM("C"."NB_PLACES")>0)
+   5 - filter("C"."STATUT"='CONFIRMEE')
+ 
+Note
+-----
+   - this is an adaptive plan
+ 
+
+34 lignes sélectionnées. 
+
+
+PANIERS_SURRESERVES
+-------------------
+                 31
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  b58z5ty3a96hv, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /* G10_Q3_DENORM */        
+COUNT(*) AS PANIERS_SURRESERVES FROM   PANIER WHERE  PLACES_CONFIRMEES 
+> CAPACITE
+ 
+Plan hash value: 3922550436
+ 
+---------------------------------------------------------------------------------------
+| Id  | Operation          | Name   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+---------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |        |      1 |        |      1 |00:00:00.02 |     190 |
+|   1 |  SORT AGGREGATE    |        |      1 |      1 |      1 |00:00:00.02 |     190 |
+|*  2 |   TABLE ACCESS FULL| PANIER |      1 |      1 |     31 |00:00:00.04 |     190 |
+---------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter((NVL("PLACES_CONFIRMEES",0)>"CAPACITE" AND 
+              NVL("PLACES_CONFIRMEES",0)>0))
+ 
+
+22 lignes sélectionnées. 
+

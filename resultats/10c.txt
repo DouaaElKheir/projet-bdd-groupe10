@@ -1,0 +1,21 @@
+
+User SITE_LAVAL modifié(e).
+
+BEGIN
+*
+ERROR à la ligne 1:
+ORA-00031: session marquée pour fermeture
+ORA-06512: à ligne 3
+ORA-06512: à ligne 3
+
+https://docs.oracle.com/error-help/db/ora-00031/
+
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00031/
+https://docs.oracle.com/error-help/db/ora-06512/
+
+USERNAME                                                                                                                         ACCOUNT_STATUS                   HEURE_PA
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------- --------
+SITE_LAVAL                                                                                                                       LOCKED                           15:24:06
+

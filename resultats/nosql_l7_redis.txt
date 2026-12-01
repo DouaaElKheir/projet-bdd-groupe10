@@ -1,0 +1,29 @@
+=== 1. Chargement des places restantes (paniers de décembre 2026)
+OK
+All data transferred. Waiting for the last reply...
+Last reply received from server.
+errors: 0, replies: 1848
+clés chargées : 927
+paniers de décembre à Laval : 199
+
+=== 2. Script Lua de réservation atomique
+script chargé : a83c6861a56e6a49cc6fe0d0080b9b07caaa9598
+(renvoie les places restantes après réservation, -1 si complet, -2 si panier inconnu)
+
+=== 3. Test : panier de test à 2 places, trois réservations d'une place
+réservation 1 -> 1
+réservation 2 -> 0
+réservation 3 -> -1
+
+=== 4. Débit mesuré (100 000 réservations, 50 clients simultanés)
+ EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=0.0 (overall: 0.0) avg_msec=0.000 (overall: 0.000)                                                                                                                          EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=51568.0 (overall: 51568.0) avg_msec=0.701 (overall: 0.701)                                                                                                                                  EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=91216.0 (overall: 71392.0) avg_msec=0.429 (overall: 0.528)                                                                                                                                  EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=46568.0 (overall: 63117.3) avg_msec=0.837 (overall: 0.604)                                                                                                                                  EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=45450.2 (overall: 58687.3) avg_msec=0.802 (overall: 0.642)                                                                                                                                  EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=31705.2 (overall: 53278.0) avg_msec=0.982 (overall: 0.683)                                                                                                                                  EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=46940.2 (overall: 52219.6) avg_msec=0.773 (overall: 0.696)                                                                                                                                  EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: rps=43231.1 (overall: 50933.3) avg_msec=0.862 (overall: 0.716)                                                                                                                                  EVALSHA a83c6861a56e6a49cc6fe0d0080b9b07caaa9598 1 places:bench 1: 51652.89 requests per second, p50=0.535 msec
+places:bench après le test : 99900000 (100000000 - 100000 = 99900000 attendu)
+
+=== 5. Panier de session avec durée de vie (RGPD : effacement automatique)
+contenu : panier:12345 2 panier:22287 1 
+durée de vie restante (s) : 1800
+clé expirée au bout de 2 s : EXISTS -> 0
+
+=== 6. Mémoire utilisée
+used_memory_human:1.89M
+maxmemory_human:0B

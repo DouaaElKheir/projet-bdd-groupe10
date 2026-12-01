@@ -1,0 +1,23 @@
+
+Procédure PL/SQL terminée.
+
+
+User COOP créé(e).
+
+
+Succès de l'élément Grant.
+
+
+Succès de l'élément Grant.
+
+
+Directory DIR_GROUPE10 créé(e).
+
+
+Succès de l'élément Grant.
+
+
+USERNAME                                                                                                                         CREATED 
+-------------------------------------------------------------------------------------------------------------------------------- --------
+COOP                                                                                                                             01/12/26
+

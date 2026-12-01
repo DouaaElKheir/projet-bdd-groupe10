@@ -1,0 +1,89 @@
+
+=== 1. Validation du schéma des paniers
+Refus attendu : Document failed validation
+
+=== 2. Index texte et index composé
+
+=== 3. Recherche « fromage Laval » parmi les paniers de décembre 2026
+[
+  {
+    _id: 5264,
+    libelle: 'Panier fromage 5264',
+    site: 'Laval',
+    debut: ISODate('2026-12-24T19:15:00.000Z'),
+    prix: 42,
+    score: 2.7666666666666666
+  },
+  {
+    _id: 1787,
+    libelle: 'Panier fromage 1787',
+    site: 'Laval',
+    debut: ISODate('2026-12-21T08:30:00.000Z'),
+    prix: 31,
+    score: 2.7666666666666666
+  },
+  {
+    _id: 4475,
+    libelle: 'Panier fromage 4475',
+    site: 'Laval',
+    debut: ISODate('2026-12-13T17:30:00.000Z'),
+    prix: 17,
+    score: 2.7666666666666666
+  },
+  {
+    _id: 18969,
+    libelle: 'Panier fromage 18969',
+    site: 'Laval',
+    debut: ISODate('2026-12-12T18:30:00.000Z'),
+    prix: 16,
+    score: 2.7666666666666666
+  },
+  {
+    _id: 3635,
+    libelle: 'Panier fromage 3635',
+    site: 'Laval',
+    debut: ISODate('2026-12-31T20:30:00.000Z'),
+    prix: 29,
+    score: 2.7666666666666666
+  }
+]
+
+=== 4. Paniers de viande à Angers la semaine du 14/12/2026 (index composé)
+{
+  docs_renvoyes: 24,
+  docs_examines: 24,
+  index: 'id_site_1_categorie_1_debut_1'
+}
+
+=== 5. Recommandation : pour les clients qui achètent du fromage au Mans,
+    quelles autres catégories achètent-ils le plus ? (co-achats)
+[
+  {
+    _id: 'viande',
+    clients: 6199
+  },
+  {
+    _id: 'légumes',
+    clients: 6194
+  },
+  {
+    _id: 'mixte',
+    clients: 6143
+  },
+  {
+    _id: 'fruits',
+    clients: 6140
+  }
+]
+
+=== 6. Le même résultat pour un client précis (client 1658, Le Mans) : catégories qu'il n'a jamais prises
+{
+  deja_achetees: [
+    'fromage',
+    'fruits',
+    'légumes',
+    'mixte',
+    'viande'
+  ],
+  a_proposer: []
+}

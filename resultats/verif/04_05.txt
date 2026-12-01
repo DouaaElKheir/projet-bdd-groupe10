@@ -1,0 +1,116 @@
+
+Procédure PL/SQL terminée.
+
+
+Table COMMANDE_A_PLAT créé(e).
+
+
+NB_LIGNES_A_PLAT NB_COMMANDES
+---------------- ------------
+          369745       369745
+
+
+DEPENDANCE                                       NB_VIOLATIONS
+------------------------------------------------ -------------
+DF2 ID_CLIENT -> attributs client                            0
+DF3 ID_PANIER -> attributs panier                            0
+DF4 LIBELLE -> ID_PANIER                                     0
+DF5 ID_FERME_PANIER -> NOM_FERME, VILLE_SITE                 0
+N1 ID_PANIER, NB_PLACES -> MONTANT (non retenue)             0
+N2 VILLE_CLIENT -> ID_FERME_CLIENT (non retenue)             0
+F1 EMAIL_NORM -> ID_CLIENT (fausse)                         65
+F2 ID_GROUPE -> ID_CLIENT (fausse)                           9
+
+8 lignes sélectionnées. 
+
+
+LIGNES_A_PLAT LIGNES_REJOINTES LIGNES_EN_TROP LIGNES_PERDUES
+------------- ---------------- -------------- --------------
+       369745           369745              0              0
+
+
+Procédure PL/SQL terminée.
+
+
+22 857 lignes mis à jour.
+
+Validation terminée.
+
+PANIERS_INCOHERENTS
+-------------------
+                  0
+
+
+PANIERS_SURRESERVES
+-------------------
+                 31
+
+
+Procédure PL/SQL terminée.
+
+
+Procédure PL/SQL terminée.
+
+
+Sequence SEQ_GROUPE créé(e).
+
+
+Table AUDIT_COMMANDE créé(e).
+
+
+Elément Trigger TRG_COMMANDE_CONTROLE compilé
+
+
+Elément Trigger TRG_COMMANDE_AUDIT compilé
+
+
+Elément Trigger TRG_COMMANDE_PLACES compilé
+
+
+Elément Package PKG_COMMANDE compilé
+
+
+Elément Package Body PKG_COMMANDE compilé
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS 
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------
+PKG_COMMANDE                                                                                                                     PACKAGE                 VALID  
+PKG_COMMANDE                                                                                                                     PACKAGE BODY            VALID  
+TRG_COMMANDE_AUDIT                                                                                                               TRIGGER                 VALID  
+TRG_COMMANDE_CONTROLE                                                                                                            TRIGGER                 VALID  
+TRG_COMMANDE_PLACES                                                                                                              TRIGGER                 VALID  
+
+
+1 ligne inséré.
+
+
+1 ligne inséré.
+
+T1 OK   groupe W00000001 : 2 commandes ; places restantes Angers=1, Laval=0
+T2 OK   refus : ORA-20010: Sur-réservation refusée : panier 900002, 0 place(s) restante(s), 1 demandée(s)
+        tout ou rien : places restantes Angers=1 (toujours 1)
+T3 OK   ORA-20001: RG9 : commande passée le 30/01/2027 08:47, après le début du panier 900001 (31/12/2026 10:00)
+ORA-06512: à "COOP.TRG_COMMANDE_CONTROLE", ligne 12
+ORA-04088: erreur lors d'exécution du déclencheur 'COOP.TRG_COMMANDE_CONTROLE'
+T4 OK   ORA-20002: RG10 : montant 5 au lieu de 1 x 20 = 20
+ORA-06512: à "COOP.TRG_COMMANDE_CONTROLE", ligne 19
+ORA-04088: erreur lors d'exécution du déclencheur 'COOP.TRG_COMMANDE_CONTROLE'
+T5 OK   commande 370101 annulée ; places restantes Laval=2
+
+
+Procédure PL/SQL terminée.
+
+
+  ID_AUDIT HEURE    UTILISATEUR                                                                                                                      ACTION ID_COMMANDE  ID_PANIER ANCIEN_STA NOUVEAU_ST ANCIENNES_PLACES NOUVELLES_PLACES
+---------- -------- -------------------------------------------------------------------------------------------------------------------------------- ------ ----------- ---------- ---------- ---------- ---------------- ----------------
+         1 08:47:54 COOP                                                                                                                             INSERT      370100     900001            CONFIRMEE                                  3
+         2 08:47:54 COOP                                                                                                                             INSERT      370101     900002            CONFIRMEE                                  2
+         4 08:47:54 COOP                                                                                                                             UPDATE      370101     900002 CONFIRMEE  ANNULEE                   2                2
+
+Annulation terminée.
+
+PANIERS_TEST COMMANDES_TEST COMMANDES_TOTAL
+------------ -------------- ---------------
+           0              0          369745
+

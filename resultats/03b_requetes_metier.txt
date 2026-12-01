@@ -1,0 +1,144 @@
+
+SITE                                               CATEGORIE            NB_PANIERS PANIERS_SANS_ANNULATION
+-------------------------------------------------- -------------------- ---------- -----------------------
+Angers                                             fromage                    2171                     692
+Angers                                             fruits                     2151                     678
+Angers                                             légumes                    2056                     653
+Angers                                             mixte                      2123                     658
+Angers                                             viande                     2057                     672
+Laval                                              fromage                    1003                     319
+Laval                                              fruits                      992                     326
+Laval                                              légumes                    1008                     319
+Laval                                              mixte                       979                     301
+Laval                                              viande                     1018                     335
+Le Mans                                            fromage                    1446                     479
+
+SITE                                               CATEGORIE            NB_PANIERS PANIERS_SANS_ANNULATION
+-------------------------------------------------- -------------------- ---------- -----------------------
+Le Mans                                            fruits                     1453                     440
+Le Mans                                            légumes                    1486                     461
+Le Mans                                            mixte                      1395                     428
+Le Mans                                            viande                     1519                     472
+
+15 lignes sélectionnées. 
+
+
+ ID_CLIENT NOM                                                          PRENOM                                                       NB_COMMANDES  CA_CLIENT
+---------- ------------------------------------------------------------ ------------------------------------------------------------ ------------ ----------
+     18111 Garcia                                                       Jules                                                                  37       2381
+      1566 Garcia                                                       Julia                                                                  29       2133
+      7020 Simon                                                        Ali                                                                    30       2104
+      8928 Garnier                                                      Emma                                                                   33       2090
+     15902 Bonnet                                                       Lucas                                                                  31       2074
+      9800 Moreau                                                       Hugo                                                                   30       2044
+     17790 Martin                                                       Julia                                                                  28       2039
+       497 Dubois                                                       Louise                                                                 34       2017
+      8702 Garcia                                                       Emma                                                                   28       2009
+     18838 Garnier                                                      Lina                                                                   30       2006
+
+10 lignes sélectionnées. 
+
+
+SITE                                               PANIERS_AU_DESSUS_MOYENNE
+-------------------------------------------------- -------------------------
+Angers                                                                  5238
+Laval                                                                   2529
+Le Mans                                                                 3613
+
+
+CLIENTS_TOUTES_CATEGORIES
+-------------------------
+                    17044
+
+
+SITE                                                     RANG  ID_PANIER LIBELLE                                                                                               CA_PANIER
+-------------------------------------------------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ----------
+Angers                                                      1      22287 Panier légumes 22287                                                                                       3311
+Angers                                                      2      11898 Panier fromage 11898                                                                                       3168
+Angers                                                      3       9555 Panier viande 9555                                                                                         3105
+Laval                                                       1        530 Panier mixte 530                                                                                           3375
+Laval                                                       2      20470 Panier mixte 20470                                                                                         3150
+Laval                                                       3      10356 Panier fruits 10356                                                                                        3010
+Le Mans                                                     1      16578 Panier viande 16578                                                                                        3060
+Le Mans                                                     2      18575 Panier mixte 18575                                                                                         2982
+Le Mans                                                     3      17009 Panier viande 17009                                                                                        2860
+
+9 lignes sélectionnées. 
+
+
+JOUR     NB_COMMANDES MOYENNE_7J      ECART
+-------- ------------ ---------- ----------
+25/11/26          206        206          0
+26/11/26          199        203         -4
+27/11/26          200        202         -2
+28/11/26          189        199        -10
+29/11/26          192        197         -5
+30/11/26          187        196         -9
+01/12/26          178        193        -15
+02/12/26          173        188        -15
+03/12/26          158        182        -24
+04/12/26          140        174        -34
+05/12/26         4405        776       3629
+
+JOUR     NB_COMMANDES MOYENNE_7J      ECART
+-------- ------------ ---------- ----------
+06/12/26          118        766       -648
+07/12/26          131        758       -627
+08/12/26          113        748       -635
+09/12/26          116        740       -624
+10/12/26           96        731       -635
+11/12/26          129        730       -601
+12/12/26          106        116        -10
+13/12/26           87        111        -24
+14/12/26           85        105        -20
+15/12/26           67         98        -31
+
+21 lignes sélectionnées. 
+
+
+SITE                                               CATEGORIE            TAUX_REMPLISSAGE_PCT
+-------------------------------------------------- -------------------- --------------------
+Angers                                             fromage                              58,1
+Angers                                             fruits                               57,7
+Angers                                             légumes                              57,9
+Angers                                             mixte                                57,9
+Angers                                             viande                               57,9
+Laval                                              fromage                              59,5
+Laval                                              fruits                               57,8
+Laval                                              légumes                              58,6
+Laval                                              mixte                                57,9
+Laval                                              viande                               59,3
+Le Mans                                            fromage                              57,6
+
+SITE                                               CATEGORIE            TAUX_REMPLISSAGE_PCT
+-------------------------------------------------- -------------------- --------------------
+Le Mans                                            fruits                               57,4
+Le Mans                                            légumes                                58
+Le Mans                                            mixte                                59,2
+Le Mans                                            viande                                 58
+
+15 lignes sélectionnées. 
+
+
+SITE                                               NB_COMMANDES NB_ANNULEES TAUX_ANNULATION_PCT
+-------------------------------------------------- ------------ ----------- -------------------
+Angers                                                   169685       13319                7,85
+Laval                                                     81766        6263                7,66
+Le Mans                                                  118294        9449                7,99
+
+
+  NB_SITES NB_GROUPES MONTANT_MOYEN
+---------- ---------- -------------
+         1        745          90,3
+         2        560         60,61
+         3       1210        104,45
+
+
+CATEGORIE            MEDIANE_JOURS  P90_JOURS
+-------------------- ------------- ----------
+fromage                       30,5       54,9
+fruits                        30,2       54,9
+légumes                       30,1       54,8
+mixte                         30,3       54,9
+viande                        30,1       54,8
+

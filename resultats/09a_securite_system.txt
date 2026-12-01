@@ -1,0 +1,18 @@
+
+Procédure PL/SQL terminée.
+
+
+User AGENT_ANGERS créé(e).
+
+
+User AGENT_LAVAL créé(e).
+
+
+User AGENT_LEMANS créé(e).
+
+
+User ANALYSTE_SIEGE créé(e).
+
+
+Succès de l'élément Grant.
+
