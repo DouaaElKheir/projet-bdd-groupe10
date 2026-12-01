@@ -1,0 +1,228 @@
+-- =====================================================================
+-- 10b_distribution.sql  ·  L6 · Distribution  ·  Groupe 10
+-- À exécuter connecté en COOP, après 10a_distribution_system.sql.
+-- Liens vers les sites, répartition des données par les liens, vues globales
+-- au siège, contrôles (aucune ligne perdue, mêmes valeurs de contrôle).
+-- =====================================================================
+SET SERVEROUTPUT ON
+
+-- ---------- Mesure qui justifie la fragmentation ----------
+-- Répartition des commandes valides : site du client x site du panier
+SELECT fc.VILLE AS SITE_CLIENT, fp.VILLE AS SITE_PANIER, COUNT(*) AS NB_COMMANDES,
+       ROUND(100 * RATIO_TO_REPORT(COUNT(*)) OVER (), 1) AS PCT
+FROM   COMMANDE c
+JOIN   CLIENT cl ON cl.ID_CLIENT = c.ID_CLIENT
+JOIN   FERME  fc ON fc.ID_FERME  = cl.ID_FERME
+JOIN   PANIER p  ON p.ID_PANIER  = c.ID_PANIER
+JOIN   FERME  fp ON fp.ID_FERME  = p.ID_FERME
+GROUP  BY fc.VILLE, fp.VILLE
+ORDER  BY fc.VILLE, fp.VILLE;
+
+-- ---------- Liens de base de données (siège -> sites) ----------
+-- Rejouable : on ferme d'abord les liens encore ouverts dans la session
+-- (sinon ORA-02018 au DROP DATABASE LINK)
+ROLLBACK;
+BEGIN
+  FOR l IN (SELECT db_link FROM user_db_links) LOOP
+    BEGIN
+      EXECUTE IMMEDIATE 'ALTER SESSION CLOSE DATABASE LINK ' || l.db_link;
+    EXCEPTION WHEN OTHERS THEN NULL;   -- ORA-02081 : lien déjà fermé
+    END;
+    EXECUTE IMMEDIATE 'DROP DATABASE LINK ' || l.db_link;
+  END LOOP;
+END;
+/
+CREATE DATABASE LINK LNK_ANGERS CONNECT TO site_angers IDENTIFIED BY "site" USING '//localhost:1521/FREEPDB1';
+CREATE DATABASE LINK LNK_LAVAL  CONNECT TO site_laval  IDENTIFIED BY "site" USING '//localhost:1521/FREEPDB1';
+CREATE DATABASE LINK LNK_LEMANS CONNECT TO site_lemans IDENTIFIED BY "site" USING '//localhost:1521/FREEPDB1';
+
+-- Compte utilisé de l'autre côté de chaque lien (USER_USERS est lu sur le site distant)
+SELECT 'LNK_ANGERS' AS LIEN, USERNAME AS COMPTE_DISTANT FROM USER_USERS@LNK_ANGERS
+UNION ALL SELECT 'LNK_LAVAL',  USERNAME FROM USER_USERS@LNK_LAVAL
+UNION ALL SELECT 'LNK_LEMANS', USERNAME FROM USER_USERS@LNK_LEMANS;
+
+-- ---------- Répartition des données sur les sites, à travers les liens ----------
+-- (EXECUTE IMMEDIATE : le même code pour les trois liens)
+DECLARE
+  TYPE t_liens IS TABLE OF VARCHAR2(30) INDEX BY PLS_INTEGER;
+  l t_liens;
+  PROCEDURE x(p VARCHAR2) IS BEGIN EXECUTE IMMEDIATE p; END;
+BEGIN
+  l(2) := 'LNK_ANGERS'; l(3) := 'LNK_LAVAL'; l(4) := 'LNK_LEMANS';
+  FOR site IN 2 .. 4 LOOP
+    x('DELETE FROM COMMANDE@'  || l(site));
+    x('DELETE FROM PANIER@'    || l(site));
+    x('DELETE FROM CLIENT@'    || l(site));
+    x('DELETE FROM CATEGORIE@' || l(site));
+    x('DELETE FROM FERME@'     || l(site));
+    x('INSERT INTO FERME@' || l(site) || ' (ID_FERME, NOM, VILLE, ROLE, ID_SIEGE)
+       SELECT ID_FERME, NOM, VILLE, ROLE, ID_SIEGE FROM FERME');
+    x('INSERT INTO CATEGORIE@' || l(site) || ' SELECT CODE_CATEGORIE FROM CATEGORIE');
+    x('INSERT INTO CLIENT@' || l(site) || ' (ID_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, VILLE, ID_FERME, DATE_INSCRIPTION)
+       SELECT ID_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, VILLE, ID_FERME, DATE_INSCRIPTION
+       FROM CLIENT WHERE ID_FERME = ' || site);
+    x('INSERT INTO PANIER@' || l(site) || ' (ID_PANIER, LIBELLE, CODE_CATEGORIE, ID_FERME, DEBUT, DUREE_MINUTES, CAPACITE, PRIX_UNITAIRE)
+       SELECT ID_PANIER, LIBELLE, CODE_CATEGORIE, ID_FERME, DEBUT, DUREE_MINUTES, CAPACITE, PRIX_UNITAIRE
+       FROM PANIER WHERE ID_FERME = ' || site);
+    x('INSERT INTO COMMANDE@' || l(site) || ' (ID_COMMANDE, ID_CLIENT, ID_PANIER, DATE_COMMANDE, NB_PLACES, MONTANT, STATUT, ID_GROUPE)
+       SELECT c.ID_COMMANDE, c.ID_CLIENT, c.ID_PANIER, c.DATE_COMMANDE, c.NB_PLACES, c.MONTANT, c.STATUT, c.ID_GROUPE
+       FROM COMMANDE c JOIN PANIER p ON p.ID_PANIER = c.ID_PANIER WHERE p.ID_FERME = ' || site);
+    COMMIT;
+    DBMS_OUTPUT.PUT_LINE('Site ' || site || ' chargé par ' || l(site));
+  END LOOP;
+END;
+/
+
+-- ---------- Vues globales du siège (reconstruction par UNION ALL) ----------
+CREATE OR REPLACE VIEW V_CLIENT_GLOBAL AS
+SELECT ID_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, VILLE, ID_FERME, DATE_INSCRIPTION FROM CLIENT@LNK_ANGERS
+UNION ALL
+SELECT ID_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, VILLE, ID_FERME, DATE_INSCRIPTION FROM CLIENT@LNK_LAVAL
+UNION ALL
+SELECT ID_CLIENT, NOM, PRENOM, EMAIL, TELEPHONE, VILLE, ID_FERME, DATE_INSCRIPTION FROM CLIENT@LNK_LEMANS;
+
+CREATE OR REPLACE VIEW V_PANIER_GLOBAL AS
+SELECT ID_PANIER, LIBELLE, CODE_CATEGORIE, ID_FERME, DEBUT, DUREE_MINUTES, CAPACITE, PRIX_UNITAIRE FROM PANIER@LNK_ANGERS
+UNION ALL
+SELECT ID_PANIER, LIBELLE, CODE_CATEGORIE, ID_FERME, DEBUT, DUREE_MINUTES, CAPACITE, PRIX_UNITAIRE FROM PANIER@LNK_LAVAL
+UNION ALL
+SELECT ID_PANIER, LIBELLE, CODE_CATEGORIE, ID_FERME, DEBUT, DUREE_MINUTES, CAPACITE, PRIX_UNITAIRE FROM PANIER@LNK_LEMANS;
+
+CREATE OR REPLACE VIEW V_COMMANDE_GLOBALE AS
+SELECT c.*, 2 AS ID_SITE FROM COMMANDE@LNK_ANGERS c
+UNION ALL
+SELECT c.*, 3 AS ID_SITE FROM COMMANDE@LNK_LAVAL c
+UNION ALL
+SELECT c.*, 4 AS ID_SITE FROM COMMANDE@LNK_LEMANS c;
+
+-- ---------- Contrôles ----------
+-- 1. Taille des fragments
+SELECT 'CLIENT' AS TABLE_, f.VILLE AS SITE, COUNT(*) AS NB FROM V_CLIENT_GLOBAL g JOIN FERME f ON f.ID_FERME = g.ID_FERME GROUP BY f.VILLE
+UNION ALL
+SELECT 'PANIER', f.VILLE, COUNT(*) FROM V_PANIER_GLOBAL g JOIN FERME f ON f.ID_FERME = g.ID_FERME GROUP BY f.VILLE
+UNION ALL
+SELECT 'COMMANDE', f.VILLE, COUNT(*) FROM V_COMMANDE_GLOBALE g JOIN FERME f ON f.ID_FERME = g.ID_SITE GROUP BY f.VILLE
+ORDER BY 1, 2;
+
+-- 2. Reconstruction exacte : 0 ligne de différence dans les deux sens
+SELECT (SELECT COUNT(*) FROM (SELECT ID_COMMANDE, ID_CLIENT, ID_PANIER, DATE_COMMANDE, NB_PLACES, MONTANT, STATUT, ID_GROUPE FROM COMMANDE
+                              MINUS
+                              SELECT ID_COMMANDE, ID_CLIENT, ID_PANIER, DATE_COMMANDE, NB_PLACES, MONTANT, STATUT, ID_GROUPE FROM V_COMMANDE_GLOBALE)) AS MANQUANTES,
+       (SELECT COUNT(*) FROM (SELECT ID_COMMANDE, ID_CLIENT, ID_PANIER, DATE_COMMANDE, NB_PLACES, MONTANT, STATUT, ID_GROUPE FROM V_COMMANDE_GLOBALE
+                              MINUS
+                              SELECT ID_COMMANDE, ID_CLIENT, ID_PANIER, DATE_COMMANDE, NB_PLACES, MONTANT, STATUT, ID_GROUPE FROM COMMANDE)) AS EN_TROP
+FROM DUAL;
+
+-- 3. C5 recalculé sur les fragments (chaque site calcule son CA localement)
+SELECT 'Angers' AS SITE, (SELECT SUM(MONTANT) FROM COMMANDE@LNK_ANGERS WHERE STATUT = 'CONFIRMEE') AS CA FROM DUAL
+UNION ALL SELECT 'Laval',   (SELECT SUM(MONTANT) FROM COMMANDE@LNK_LAVAL  WHERE STATUT = 'CONFIRMEE') FROM DUAL
+UNION ALL SELECT 'Le Mans', (SELECT SUM(MONTANT) FROM COMMANDE@LNK_LEMANS WHERE STATUT = 'CONFIRMEE') FROM DUAL;
+
+-- 4. Requête répartie : clients de Laval qui commandent sur d'autres sites
+-- La liste des clients de Laval est rapatriée une seule fois (MATERIALIZE) :
+-- sans cela l'optimiseur peut interroger le lien ligne par ligne.
+WITH CLIENTS_LAVAL AS (SELECT /*+ MATERIALIZE */ ID_CLIENT FROM CLIENT@LNK_LAVAL)
+SELECT g.ID_SITE, COUNT(*) AS COMMANDES_DE_CLIENTS_LAVALLOIS
+FROM   V_COMMANDE_GLOBALE g
+JOIN   CLIENTS_LAVAL cl ON cl.ID_CLIENT = g.ID_CLIENT
+GROUP  BY g.ID_SITE ORDER BY g.ID_SITE;
+
+-- ---------- Outils pour la panne (10c à 10f) ----------
+BEGIN
+  FOR t IN (SELECT table_name FROM user_tables WHERE table_name = 'COMMANDE_EN_ATTENTE') LOOP
+    EXECUTE IMMEDIATE 'DROP TABLE COMMANDE_EN_ATTENTE PURGE';
+  END LOOP;
+END;
+/
+-- Commandes destinées à un site en panne, gardées au siège jusqu'à la reprise
+CREATE TABLE COMMANDE_EN_ATTENTE (
+    ID_COMMANDE   NUMBER(10)   CONSTRAINT PK_ATTENTE PRIMARY KEY,
+    ID_SITE       NUMBER(3)    CONSTRAINT NN_ATTENTE_SITE NOT NULL,
+    ID_CLIENT     NUMBER(8)    CONSTRAINT NN_ATTENTE_CLIENT NOT NULL,
+    ID_PANIER     NUMBER(8)    CONSTRAINT NN_ATTENTE_PANIER NOT NULL,
+    DATE_COMMANDE DATE         CONSTRAINT NN_ATTENTE_DATE NOT NULL,
+    NB_PLACES     NUMBER(2)    CONSTRAINT NN_ATTENTE_PLACES NOT NULL,
+    MOTIF         VARCHAR2(400)
+);
+
+CREATE OR REPLACE PACKAGE PKG_DISTRIBUTION AS
+  FUNCTION  LIEN (p_site NUMBER) RETURN VARCHAR2;
+  FUNCTION  ETAT_SITE (p_site NUMBER) RETURN VARCHAR2;
+  PROCEDURE PASSER_COMMANDE_SITE (p_id_client NUMBER, p_id_panier NUMBER, p_site NUMBER,
+                                  p_places NUMBER, p_resultat OUT VARCHAR2);
+  PROCEDURE REJOUER_ATTENTE (p_nb_rejouees OUT NUMBER);
+END PKG_DISTRIBUTION;
+/
+CREATE OR REPLACE PACKAGE BODY PKG_DISTRIBUTION AS
+  FUNCTION LIEN (p_site NUMBER) RETURN VARCHAR2 IS
+  BEGIN
+    RETURN CASE p_site WHEN 2 THEN 'LNK_ANGERS' WHEN 3 THEN 'LNK_LAVAL' WHEN 4 THEN 'LNK_LEMANS' END;
+  END;
+
+  -- Interroge le site ; en cas d'erreur, renvoie le message au lieu d'échouer
+  FUNCTION ETAT_SITE (p_site NUMBER) RETURN VARCHAR2 IS
+    PRAGMA AUTONOMOUS_TRANSACTION;
+    n NUMBER;
+  BEGIN
+    EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM COMMANDE@' || LIEN(p_site) INTO n;
+    COMMIT;
+    RETURN 'DISPONIBLE (' || n || ' commandes)';
+  EXCEPTION WHEN OTHERS THEN
+    ROLLBACK;
+    RETURN 'INDISPONIBLE : ' || SUBSTR(SQLERRM, 1, 120);
+  END;
+
+  -- Insère la commande sur le site ; si le site ne répond pas, la met en attente au siège
+  PROCEDURE INSERER_DISTANT (p_id NUMBER, p_id_client NUMBER, p_id_panier NUMBER, p_site NUMBER,
+                             p_date DATE, p_places NUMBER) IS
+  BEGIN
+    EXECUTE IMMEDIATE
+      'INSERT INTO COMMANDE@' || LIEN(p_site) || ' (ID_COMMANDE, ID_CLIENT, ID_PANIER, DATE_COMMANDE, NB_PLACES, MONTANT, STATUT)
+       SELECT :1, :2, ID_PANIER, :3, :4, :5 * PRIX_UNITAIRE, ''CONFIRMEE''
+       FROM PANIER@' || LIEN(p_site) || ' WHERE ID_PANIER = :6 AND DEBUT >= :7'
+      USING p_id, p_id_client, p_date, p_places, p_places, p_id_panier, p_date;
+    IF SQL%ROWCOUNT = 0 THEN
+      RAISE_APPLICATION_ERROR(-20020, 'Panier ' || p_id_panier || ' absent du site ' || p_site || ' ou déjà commencé');
+    END IF;
+  END;
+
+  PROCEDURE PASSER_COMMANDE_SITE (p_id_client NUMBER, p_id_panier NUMBER, p_site NUMBER,
+                                  p_places NUMBER, p_resultat OUT VARCHAR2) IS
+    v_id  NUMBER := SEQ_COMMANDE.NEXTVAL;
+    v_err VARCHAR2(400);
+  BEGIN
+    BEGIN
+      INSERER_DISTANT(v_id, p_id_client, p_id_panier, p_site, SYSDATE, p_places);
+      p_resultat := 'commande ' || v_id || ' enregistrée sur le site ' || p_site;
+    EXCEPTION WHEN OTHERS THEN
+      IF SQLCODE = -20020 THEN RAISE; END IF;   -- erreur métier : pas de mise en attente
+      v_err := SUBSTR(SQLERRM, 1, 400);         -- SQLERRM n'est pas utilisable dans un ordre SQL
+      INSERT INTO COMMANDE_EN_ATTENTE (ID_COMMANDE, ID_SITE, ID_CLIENT, ID_PANIER, DATE_COMMANDE, NB_PLACES, MOTIF)
+      VALUES (v_id, p_site, p_id_client, p_id_panier, SYSDATE, p_places, v_err);
+      p_resultat := 'site ' || p_site || ' injoignable : commande ' || v_id || ' mise en attente au siège';
+    END;
+  END;
+
+  PROCEDURE REJOUER_ATTENTE (p_nb_rejouees OUT NUMBER) IS
+    v_err VARCHAR2(400);
+  BEGIN
+    p_nb_rejouees := 0;
+    FOR a IN (SELECT * FROM COMMANDE_EN_ATTENTE ORDER BY ID_COMMANDE) LOOP
+      BEGIN
+        INSERER_DISTANT(a.ID_COMMANDE, a.ID_CLIENT, a.ID_PANIER, a.ID_SITE, a.DATE_COMMANDE, a.NB_PLACES);
+        DELETE FROM COMMANDE_EN_ATTENTE WHERE ID_COMMANDE = a.ID_COMMANDE;
+        p_nb_rejouees := p_nb_rejouees + 1;
+      EXCEPTION WHEN OTHERS THEN
+        v_err := SUBSTR(SQLERRM, 1, 400);
+        UPDATE COMMANDE_EN_ATTENTE SET MOTIF = v_err WHERE ID_COMMANDE = a.ID_COMMANDE;
+      END;
+    END LOOP;
+  END;
+END PKG_DISTRIBUTION;
+/
+
+SHOW ERRORS PACKAGE BODY PKG_DISTRIBUTION
+
+-- État des trois sites (avant la panne)
+SELECT f.VILLE AS SITE, PKG_DISTRIBUTION.ETAT_SITE(f.ID_FERME) AS ETAT
+FROM   FERME f WHERE f.ROLE = 'SITE' ORDER BY f.ID_FERME;
